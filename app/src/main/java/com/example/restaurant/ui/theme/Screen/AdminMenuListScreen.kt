@@ -36,16 +36,16 @@ fun AdminMenuListScreen(viewModel: AdminViewModel) {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Row(modifier = Modifier.padding(8.dp)) {
                         Image(
-                            painter = rememberAsyncImagePainter(item.imageUrl),
+                            painter = rememberAsyncImagePainter(item.anhUrl),
                             contentDescription = null,
                             modifier = Modifier.size(80.dp),
                             contentScale = ContentScale.Crop
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
-                            Text(item.name, style = MaterialTheme.typography.titleMedium)
-                            Text("${item.type} - ${item.price} VND", style = MaterialTheme.typography.bodyMedium)
-                            Text(item.description, style = MaterialTheme.typography.bodySmall)
+                            Text(item.tenMon, style = MaterialTheme.typography.titleMedium)
+                            Text("${item.giaTien} VND", style = MaterialTheme.typography.bodyMedium)
+                            Text(item.moTa, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }

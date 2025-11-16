@@ -27,11 +27,10 @@ fun AdminAddEditMenuItemScreen(
     existingItem: MenuItem? = null,
     onSaveSuccess: () -> Unit
 ) {
-    var name by remember { mutableStateOf(existingItem?.name ?: "") }
-    var price by remember { mutableStateOf(existingItem?.price?.toString() ?: "") }
-    var type by remember { mutableStateOf(existingItem?.type ?: "food") }
-    var description by remember { mutableStateOf(existingItem?.description ?: "") }
-    var imageUrl by remember { mutableStateOf(existingItem?.imageUrl ?: "") }
+    var name by remember { mutableStateOf(existingItem?.tenMon ?: "") }
+    var price by remember { mutableStateOf(existingItem?.giaTien?.toString() ?: "") }
+    var description by remember { mutableStateOf(existingItem?.moTa ?: "") }
+    var imageUrl by remember { mutableStateOf(existingItem?.anhUrl ?: "") }
 
     val context = LocalContext.current
 
@@ -53,9 +52,8 @@ fun AdminAddEditMenuItemScreen(
         .fillMaxSize()
         .padding(16.dp)) {
 
-        OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Tên món") })
+        OutlinedTextField(value = name, onValueChange = { price= it }, label = { Text("Tên món") })
         OutlinedTextField(value = price, onValueChange = { price = it }, label = { Text("Giá") })
-        OutlinedTextField(value = type, onValueChange = { type = it }, label = { Text("Loại (food/drink)") })
         OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text("Mô tả") })
 
         Button(onClick = {
@@ -71,11 +69,10 @@ fun AdminAddEditMenuItemScreen(
         Button(
             onClick = {
                 val menuItem = MenuItem(
-                    name = name,
-                    price = price.toIntOrNull() ?: 0,
-                    type = type,
-                    description = description,
-                    imageUrl = imageUrl
+                    tenMon = name,
+                    giaTien = (price.toIntOrNull() ?: 0).toString(),
+                    moTa = description,
+                    anhUrl = imageUrl
                 )
                 viewModel.addOrUpdateMenuItem(itemId, menuItem)
                 onSaveSuccess()

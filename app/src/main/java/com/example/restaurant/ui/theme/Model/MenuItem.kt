@@ -1,9 +1,10 @@
 package com.example.restaurant.ui.theme.Model
 
 data class MenuItem(
-    val name: String = "",
-    val price: Int = 0,
-    val type: String = "food",
-    val description: String = "",
-    val imageUrl: String = ""
+    val id: String = "",
+    val tenMon: String = "",
+    val moTa: String = "",
+    val giaTien: String = "",
+    val anhUrl: String = "",
+    var soLuong: Int = 1
 )

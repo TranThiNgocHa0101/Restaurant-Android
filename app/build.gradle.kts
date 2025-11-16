@@ -11,9 +11,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.restaurant"
-        minSdk = 26
-        //noinspection ExpiredTargetSdkVersion
-        targetSdk = 31
+        minSdk = 24
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -56,10 +55,17 @@ dependencies {
     implementation(libs.firebase.firestore.ktx)
     implementation(libs.ads.mobile.sdk)
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
-    implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("io.coil-kt:coil-compose:2.4.0")
     implementation(libs.play.services.base)
     implementation(libs.androidx.navigation.runtime.android)
     implementation(libs.androidx.navigation.compose.android)
+    implementation(libs.car.ui.lib)
+    implementation(libs.androidx.room.runtime.android)
+    implementation(libs.androidx.animation.core.android)
+    implementation(libs.androidx.foundation.layout.android)
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation(libs.androidx.compose.material3)
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

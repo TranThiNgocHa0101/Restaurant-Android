@@ -23,7 +23,7 @@ class AdminViewModel : ViewModel() {
     val users: StateFlow<List<User>> = _users
 
     fun loadMenuItems() {
-        db.child("menu").addListenerForSingleValueEvent(object : ValueEventListener {
+        db.child("genki_cycles").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val result = snapshot.children.mapNotNull { it.getValue(MenuItem::class.java) }
                 _menuItems.value = result
@@ -34,8 +34,8 @@ class AdminViewModel : ViewModel() {
     }
 
     fun addOrUpdateMenuItem(itemId: String?, menuItem: MenuItem) {
-        val id = itemId ?: db.child("menu").push().key ?: return
-        db.child("menu").child(id).setValue(menuItem)
+        val id = itemId ?: db.child("genki_cycles").push().key ?: return
+        db.child("genki_cycles").child(id).setValue(menuItem)
     }
 
     fun loadOrders() {
